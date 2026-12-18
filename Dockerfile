@@ -5,7 +5,7 @@ FROM nginx:1.27-alpine
 RUN rm -rf /usr/share/nginx/html/*
 
 # Copy the portfolio files into nginx's web root
-COPY index.html style.css /usr/share/nginx/html/
+COPY index.html style.css script.js /usr/share/nginx/html/
 
 # nginx listens on port 80 inside the container
 EXPOSE 80

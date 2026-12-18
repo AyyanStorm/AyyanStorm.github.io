@@ -1,6 +1,14 @@
 # Muhammad Ayyan Amir — Portfolio
 
-A responsive personal portfolio website built with HTML and CSS.
+A responsive Forward Deployed Engineer portfolio website built with HTML, CSS, and vanilla JavaScript.
+
+## Features
+- **Dark / Light Mode Toggle** (defaults to Dark Mode, persisted in `localStorage`)
+- **Developer Terminal Card** hero layout
+- **Connected Experience Timeline** & responsive mobile navigation drawer
+- **4-Category Engineering Skills Grid** (Data & AI, Full-Stack Web, Testing & DevOps, Automation)
+- **Interactive Project Architecture Modals** with problem and engineering breakdowns
+- **One-Click Copy Email** & interactive contact composer
 
 ## Run with Docker
 
@@ -17,5 +25,5 @@ Open: http://localhost:8080
 ## Technologies
 - HTML5
 - CSS3
-- Docker
-- Nginx
+- Vanilla JavaScript (ES6+)
+- Docker & Nginx

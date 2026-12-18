@@ -1,175 +1,602 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Muhammad Ayyan Amir, BSCS student and Data Engineer based in Karachi, Pakistan.">
-  <title>Ayyan Amir | Data Engineer</title>
+  <meta name="description" content="Portfolio of Muhammad Ayyan Amir — Forward Deployed Engineer, Data Engineer, Full-Stack Developer, and BSCS student based in Karachi, Pakistan.">
+  <title>Ayyan Amir | Forward Deployed Engineer</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="site-header">
-    <nav class="container nav">
+    <nav class="container nav" aria-label="Primary Navigation">
       <a href="#home" class="logo">AA<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch color theme" title="Toggle Dark/Light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </nav>
   </header>
 
   <main>
+    <!-- Hero -->
     <section id="home" class="hero">
-      <div class="container">
-        <p class="eyebrow">Hello, I'm</p>
-        <h1>Muhammad Ayyan Amir</h1>
-        <p class="tagline">Data Engineer &middot; Full-Stack Developer &middot; BSCS Student</p>
-        <p class="hero-text">I build data pipelines, analytics, and full-stack web applications. Currently focused on data engineering, AI-assisted development, and machine learning.</p>
-        <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="#contact" class="btn btn-outline">Contact Me</a>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for Forward Deployed &amp; Engineering Roles</span>
+          </div>
+
+          <h1>Muhammad Ayyan Amir</h1>
+          <p class="tagline">Forward Deployed Engineer &middot; Data &amp; Full-Stack Systems</p>
+          <p class="hero-text">
+            I bridge data engineering, AI-orchestrated workflows, and full-stack web development to ship reliable, end-to-end software solutions from messy real-world problems.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/AyyanStorm" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/ayyan-amir-a598b7301/" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Developer Terminal Card -->
+        <div class="terminal-wrapper">
+          <div class="terminal-card" role="region" aria-label="Developer profile summary">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">ayyan@karachi:~/profile.json</span>
+            </div>
+            <pre class="terminal-body"><code><span class="t-brace">{</span>
+  <span class="t-key">"name"</span>: <span class="t-str">"Muhammad Ayyan Amir"</span>,
+  <span class="t-key">"role"</span>: <span class="t-str">"Forward Deployed Engineer"</span>,
+  <span class="t-key">"location"</span>: <span class="t-str">"Karachi, Pakistan"</span>,
+  <span class="t-key">"education"</span>: <span class="t-str">"BSCS @ MAJU (3.84 CGPA)"</span>,
+  <span class="t-key">"core_stack"</span>: <span class="t-brace">[</span>
+    <span class="t-str">"Python &amp; ML Pipelines"</span>,
+    <span class="t-str">"MERN Full-Stack"</span>,
+    <span class="t-str">"SQL / MySQL / MongoDB"</span>,
+    <span class="t-str">"Docker &amp; Automation"</span>
+  <span class="t-brace">]</span>,
+  <span class="t-key">"open_to_work"</span>: <span class="t-bool">true</span>
+<span class="t-brace">}</span></code></pre>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- About -->
     <section id="about" class="section">
       <div class="container">
-        <h2 class="section-title">About Me</h2>
-        <p>I am a Bachelor of Science in Computer Science student at Muhammad Ali Jinnah University (MAJU), Karachi, with a CGPA of 3.84. My work spans data science, web development, and SEO engineering, and I enjoy turning messy data and ideas into reliable, working software.</p>
-        <p>Outside of coursework and internships, I have led the ACM Society's coding activities as Coding Manager and taught Calculus as an instructor.</p>
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / Profile</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              I am a Bachelor of Science in Computer Science student at Muhammad Ali Jinnah University (MAJU), Karachi, with a CGPA of <strong>3.84</strong>. My work spans data engineering, full-stack web development, and SEO automation—turning messy datasets and client requirements into reliable, production-ready software.
+            </p>
+            <p>
+              Outside of coursework and industry internships at 10Pearls and Tria Tech Solutions, I have led the ACM Society's coding initiatives as Coding Manager and taught Calculus as an instructor.
+            </p>
+          </div>
+
+          <div class="highlights-grid reveal">
+            <div class="highlight-card">
+              <span class="highlight-value">3.84</span>
+              <span class="highlight-label">BSCS CGPA at MAJU</span>
+            </div>
+            <div class="highlight-card">
+              <span class="highlight-value">10Pearls</span>
+              <span class="highlight-label">Data Science &amp; MERN Internships</span>
+            </div>
+            <div class="highlight-card">
+              <span class="highlight-value">ACM MAJU</span>
+              <span class="highlight-label">Former Coding Manager</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- Education -->
     <section id="education" class="section alt">
       <div class="container">
-        <h2 class="section-title">Education</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <h3>BS Computer Science</h3>
-            <p class="meta">Muhammad Ali Jinnah University, Karachi &middot; CGPA: 3.84</p>
-            <p>Coursework includes data structures, algorithms, databases, and operating systems.</p>
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / Academics</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <div class="edu-card reveal">
+          <div class="edu-top">
+            <div>
+              <h3>BS Computer Science</h3>
+              <p class="meta">Muhammad Ali Jinnah University (MAJU), Karachi</p>
+            </div>
+            <span class="badge badge-primary">CGPA: 3.84</span>
+          </div>
+          <p class="edu-desc">Core computer science foundation with hands-on focus in algorithms, software engineering, and database systems.</p>
+          <div class="pill-group">
+            <span class="pill">Data Structures</span>
+            <span class="pill">Algorithms</span>
+            <span class="pill">Databases</span>
+            <span class="pill">Operating Systems</span>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Experience -->
     <section id="experience" class="section">
       <div class="container">
-        <h2 class="section-title">Experience</h2>
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 / Career</span>
+          <h2 class="section-title">Experience</h2>
+        </div>
+
         <div class="timeline">
-          <div class="timeline-item">
-            <h3>MERN Stack Developer Intern</h3>
-            <p class="meta">10Pearls &middot; October 2026 &ndash; Present</p>
-            <p>Developing full-stack features with MongoDB, Express, React, and Node.js, using AI-orchestrated development workflows.</p>
-          </div>
-          <div class="timeline-item">
-            <h3>Data Scientist Intern</h3>
-            <p class="meta">10Pearls &middot; Selected July 2026</p>
-            <p>Built the Pearls AQI Predictor, an end-to-end air quality prediction system covering a feature pipeline, training pipeline, feature store, and model registry.</p>
-          </div>
-          <div class="timeline-item">
-            <h3>SEO Engineer Intern</h3>
-            <p class="meta">Tria Tech Solutions &middot; July &ndash; September 2026</p>
-            <p>Worked on search engine optimization for client websites and on tooling to scan and auto-fix SEO issues.</p>
-          </div>
-          <div class="timeline-item">
-            <h3>Calculus Instructor</h3>
-            <p class="meta">Tutoring</p>
-            <p>Taught calculus concepts and problem-solving to students.</p>
-          </div>
-          <div class="timeline-item">
-            <h3>Coding Manager</h3>
-            <p class="meta">ACM Society, MAJU</p>
-            <p>Organized coding activities and programming sessions for members.</p>
-          </div>
+          <article class="timeline-item current reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>MERN Stack Developer Intern</h3>
+                <span class="badge badge-success">Oct 2026 &ndash; Present</span>
+              </div>
+              <p class="company">10Pearls</p>
+              <p>Developing full-stack features with MongoDB, Express, React, and Node.js using AI-orchestrated development workflows.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>Data Scientist Intern</h3>
+                <span class="badge">Selected July 2026</span>
+              </div>
+              <p class="company">10Pearls</p>
+              <p>Built the Pearls AQI Predictor, an end-to-end air quality prediction system covering a feature pipeline, training pipeline, feature store, and model registry.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>SEO Engineer Intern</h3>
+                <span class="badge">July &ndash; Sept 2026</span>
+              </div>
+              <p class="company">Tria Tech Solutions</p>
+              <p>Worked on search engine optimization for client websites and engineered tooling to scan and auto-fix technical SEO issues.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>Calculus Instructor</h3>
+                <span class="badge">Tutoring</span>
+              </div>
+              <p class="company">Independent</p>
+              <p>Taught calculus concepts, analytical thinking, and problem-solving techniques to students.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>Coding Manager</h3>
+                <span class="badge">Leadership</span>
+              </div>
+              <p class="company">ACM Society, MAJU</p>
+              <p>Organized competitive coding activities, workshops, and programming sessions for society members.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- Skills -->
     <section id="skills" class="section alt">
       <div class="container">
-        <h2 class="section-title">Skills</h2>
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / Toolkit</span>
+          <h2 class="section-title">Skills</h2>
+          <p class="section-subtitle">Technologies and practices I use across data pipelines, full-stack systems, and client deployments.</p>
+        </div>
+
         <div class="skills-grid">
-          <div class="skill-card">
-            <h3>Data &amp; AI</h3>
-            <ul>
-              <li>Python</li>
-              <li>Pandas, NumPy</li>
-              <li>Machine Learning</li>
-              <li>Data Pipelines</li>
-              <li>SQL</li>
-            </ul>
+          <div class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <h3>Data Engineering &amp; AI</h3>
+            <div class="pill-group">
+              <span class="pill">Python</span>
+              <span class="pill">SQL</span>
+              <span class="pill">Pandas</span>
+              <span class="pill">NumPy</span>
+              <span class="pill">Machine Learning</span>
+              <span class="pill">Data Pipelines</span>
+              <span class="pill">ETL Workflows</span>
+              <span class="pill">Feature Stores</span>
+              <span class="pill">Model Registry</span>
+            </div>
           </div>
-          <div class="skill-card">
-            <h3>Web Development</h3>
-            <ul>
-              <li>JavaScript</li>
-              <li>React</li>
-              <li>Node.js / Express</li>
-              <li>HTML &amp; CSS</li>
-              <li>MySQL, MongoDB</li>
-            </ul>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Full-Stack Web</h3>
+            <div class="pill-group">
+              <span class="pill">JavaScript (ES6+)</span>
+              <span class="pill">React</span>
+              <span class="pill">Node.js</span>
+              <span class="pill">Express.js</span>
+              <span class="pill">REST APIs</span>
+              <span class="pill">HTML5 &amp; CSS3</span>
+              <span class="pill">MongoDB</span>
+              <span class="pill">MySQL</span>
+            </div>
           </div>
-          <div class="skill-card">
-            <h3>Tools &amp; Practices</h3>
-            <ul>
-              <li>Git &amp; GitHub</li>
-              <li>Linux (Ubuntu)</li>
-              <li>Docker</li>
-              <li>AI-assisted development</li>
-              <li>SEO &amp; Analytics</li>
-            </ul>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Testing, Quality &amp; DevOps</h3>
+            <div class="pill-group">
+              <span class="pill">Docker</span>
+              <span class="pill">Nginx</span>
+              <span class="pill">Linux (Ubuntu)</span>
+              <span class="pill">Git &amp; GitHub</span>
+              <span class="pill">GitHub Pages</span>
+              <span class="pill">Jest</span>
+              <span class="pill">SonarQube</span>
+              <span class="pill">Structured Logging</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+              </svg>
+            </div>
+            <h3>Forward Deployed &amp; Automation</h3>
+            <div class="pill-group">
+              <span class="pill">AI-Assisted Workflows</span>
+              <span class="pill">Technical SEO</span>
+              <span class="pill">SEO &amp; Analytics</span>
+              <span class="pill">Web Auditing &amp; Auto-Fix</span>
+              <span class="pill">WordPress</span>
+              <span class="pill">Shopify</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Projects -->
     <section id="projects" class="section">
       <div class="container">
-        <h2 class="section-title">Projects</h2>
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 / Selected Work</span>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-subtitle">Click any project card to inspect its architecture and implementation breakdown.</p>
+        </div>
+
         <div class="projects-grid">
-          <article class="project-card">
+          <article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-category">Data &amp; ML Systems</span>
+              <span class="project-context">10Pearls</span>
+            </div>
             <h3>Pearls AQI Predictor</h3>
-            <p>An end-to-end air quality index prediction system with a feature pipeline, training pipeline, feature store, and model registry, built during my 10Pearls Data Science internship.</p>
-            <p class="tags">Python &middot; Machine Learning &middot; Data Pipelines</p>
+            <p class="project-summary">
+              An end-to-end air quality index prediction system with automated feature engineering, training workflows, feature store, and model registry.
+            </p>
+            <div class="pill-group">
+              <span class="pill">Python</span>
+              <span class="pill">Machine Learning</span>
+              <span class="pill">Data Pipelines</span>
+            </div>
+            <button type="button" class="project-trigger" data-project="aqi">
+              <span>Inspect Architecture</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </button>
           </article>
-          <article class="project-card">
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-category">Full-Stack Engineering</span>
+              <span class="project-context">Web &amp; QA</span>
+            </div>
             <h3>Notes App</h3>
-            <p>A full-stack notes application with a React frontend and a Node.js backend on MySQL, with structured logging, automated testing, and code quality checks with SonarQube.</p>
-            <p class="tags">React &middot; Node.js &middot; MySQL &middot; Jest</p>
+            <p class="project-summary">
+              A full-stack notes application powered by React, Node.js, and MySQL—built with structured logging, automated Jest tests, and SonarQube quality gates.
+            </p>
+            <div class="pill-group">
+              <span class="pill">React</span>
+              <span class="pill">Node.js</span>
+              <span class="pill">MySQL</span>
+              <span class="pill">Jest</span>
+            </div>
+            <button type="button" class="project-trigger" data-project="notes">
+              <span>Inspect Architecture</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </button>
           </article>
-          <article class="project-card">
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-category">Automation Tooling</span>
+              <span class="project-context">Tria Tech</span>
+            </div>
             <h3>SEO Auto-Fix System</h3>
-            <p>A scanner that audits websites for SEO issues across WordPress, Shopify, and custom HTML/CSS/JS sites, and applies fixes automatically where possible.</p>
-            <p class="tags">JavaScript &middot; SEO &middot; Automation</p>
+            <p class="project-summary">
+              An automated website scanner that audits SEO health across WordPress, Shopify, and custom HTML/CSS/JS sites and applies fixes automatically.
+            </p>
+            <div class="pill-group">
+              <span class="pill">JavaScript</span>
+              <span class="pill">SEO</span>
+              <span class="pill">Automation</span>
+            </div>
+            <button type="button" class="project-trigger" data-project="seo">
+              <span>Inspect Architecture</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </button>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- Contact -->
     <section id="contact" class="section alt">
       <div class="container">
-        <h2 class="section-title">Contact</h2>
-        <p>I'm open to internships and entry-level opportunities in data engineering, data science, and full-stack development.</p>
-        <ul class="contact-list">
-          <li><strong>Email:</strong> <a href="mailto:ayanamir904@gmail.com">ayanamir904@gmail.com</a></li>
-          <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ayyan-amir-a598b7301/" target="_blank" rel="noopener">linkedin.com/in/ayyan-amir-a598b7301</a></li>
-          <li><strong>GitHub:</strong> <a href="https://github.com/AyyanStorm" target="_blank" rel="noopener">github.com/AyyanStorm</a></li>
-        </ul>
+        <div class="section-header reveal">
+          <span class="section-eyebrow">06 / Get In Touch</span>
+          <h2 class="section-title">Contact</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <p class="contact-lead">
+              I'm open to internships and entry-level roles in <strong>Forward Deployed Engineering</strong>, <strong>Data Engineering</strong>, and <strong>Full-Stack Development</strong>.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-item">
+                <div class="contact-item-meta">
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:ayanamir904@gmail.com" class="contact-value">ayanamir904@gmail.com</a>
+                </div>
+                <button type="button" class="copy-btn" id="copy-email-btn" data-email="ayanamir904@gmail.com" aria-label="Copy email address">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+
+              <a href="https://www.linkedin.com/in/ayyan-amir-a598b7301/" target="_blank" rel="noopener noreferrer" class="contact-item contact-link-card">
+                <div class="contact-item-meta">
+                  <span class="contact-label">LinkedIn</span>
+                  <span class="contact-value">linkedin.com/in/ayyan-amir-a598b7301</span>
+                </div>
+                <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+
+              <a href="https://github.com/AyyanStorm" target="_blank" rel="noopener noreferrer" class="contact-item contact-link-card">
+                <div class="contact-item-meta">
+                  <span class="contact-label">GitHub</span>
+                  <span class="contact-value">github.com/AyyanStorm</span>
+                </div>
+                <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contact-form" novalidate>
+            <h3>Send a Quick Message</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sender-name">Your Name</label>
+                <input type="text" id="sender-name" name="name" placeholder="Jane Doe" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label for="sender-email">Your Email</label>
+                <input type="email" id="sender-email" name="email" placeholder="jane@company.com" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="sender-subject">Subject</label>
+              <input type="text" id="sender-subject" name="subject" placeholder="Forward Deployed Engineer Opportunity" required>
+            </div>
+            <div class="form-group">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" rows="4" placeholder="Hi Ayyan, I'd love to discuss a role..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <span>Compose Email</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Muhammad Ayyan Amir. Built with HTML, CSS, Docker, and GitHub Pages.</p>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Muhammad Ayyan Amir. Built with HTML, CSS, JavaScript, Docker &amp; GitHub Pages.</p>
+      <a href="#home" class="back-to-top">Back to top &uarr;</a>
     </div>
   </footer>
 
+  <!-- Interactive Project Architecture Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden>
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="modal-category" id="modal-category"></span>
+          <h3 id="modal-title"></h3>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-context" id="modal-context"></p>
+
+        <div class="modal-section">
+          <h4>Problem &amp; Overview</h4>
+          <p id="modal-overview"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4>Architecture &amp; Engineering Breakdown</h4>
+          <ul class="modal-list" id="modal-architecture"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h4>Tech Stack</h4>
+          <div class="pill-group" id="modal-tags"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a href="https://github.com/AyyanStorm" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="modal-github">
+          <span>View on GitHub</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+        <button type="button" class="btn btn-outline" id="modal-close-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
